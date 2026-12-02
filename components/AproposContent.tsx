@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { EnvelopeSimple, Medal, FacebookLogo, House, InstagramLogo, MapPin, Phone, SealCheck, TiktokLogo } from "@phosphor-icons/react";
+import { EnvelopeSimple, Medal, FacebookLogo, House, InstagramLogo, Phone, SealCheck, TiktokLogo } from "@phosphor-icons/react";
 import { SITE } from "@/lib/site";
 
 type Photo = { src: string; alt: string } | null;
@@ -14,7 +14,6 @@ const view = { once: true, margin: "-10% 0px" } as const;
 
 const ATOUTS = [
   { Icon: SealCheck, texte: `Certifiée ${SITE.certification}` },
-  { Icon: MapPin, texte: "Cabinet à Saint-Nazaire" },
   { Icon: House, texte: `À domicile, ${SITE.zone.toLowerCase()}` },
 ];
 
@@ -59,7 +58,7 @@ export default function AproposContent({ photo, liens }: { photo: Photo; liens: 
             </h2>
             <p className="mt-5 font-display text-2xl italic text-cacao/80">Praticienne en drainage lymphatique</p>
             <p className="mt-8 max-w-[48ch] text-[1.05rem] leading-relaxed text-cacao/75">
-              Certifiée {SITE.certification}, je vous reçois à Saint-Nazaire ou je me déplace chez vous, sur la presqu&apos;île guérandaise, pour un drainage lymphatique sur mesure du corps et du visage.
+              Certifiée {SITE.certification}, je me déplace chez vous, sur la presqu&apos;île guérandaise, pour un drainage lymphatique sur mesure du corps et du visage.
             </p>
           </motion.div>
 

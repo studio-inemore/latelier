@@ -11,6 +11,7 @@ import BienfaitsMethode from "@/components/soin/BienfaitsMethode";
 import SoinVisage from "@/components/soin/SoinVisage";
 import SoinGalerie from "@/components/soin/SoinGalerie";
 import SoinPratique from "@/components/soin/SoinPratique";
+import SoinFrequence from "@/components/soin/SoinFrequence";
 import SoinAutres from "@/components/soin/SoinAutres";
 import SoinCta from "@/components/soin/SoinCta";
 import ContreIndications from "@/components/ContreIndications";
@@ -43,6 +44,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   const autre = prestationOf(counterpartId(f.id));
   const autreSlug = autre ? formuleSlug(autre.id) : "";
   const drain = ["corps", "corps-visage", "jambes", "ventre"].includes(f.id);
+  const parentDrain = drain && f.id !== "corps" ? { titre: "Drainage lymphatique", href: "/prestations/drainage-lymphatique-corps" } : undefined;
   const cta = { href: `/?soin=${p.id}#reserver`, label: f.cure ? "Réserver la cure" : "Réserver cette séance" };
   const eco = p.prixUnitaire5 ? p.prixUnitaire5 - p.prix : 0;
   const autres = FORMULES.filter((x) => x.cure === f.cure && x.id !== f.id).map((x) => ({
@@ -67,7 +69,7 @@ export default function Page({ params }: { params: { slug: string } }) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: BASE },
-        { "@type": "ListItem", position: 2, name: drain ? "Drainage lymphatique" : "Soins", item: drain ? `${BASE}/soins/drainage-lymphatique` : `${BASE}/#soins` },
+        { "@type": "ListItem", position: 2, name: drain ? "Drainage lymphatique" : "Soins", item: drain ? `${BASE}/prestations/drainage-lymphatique-corps` : `${BASE}/#soins` },
         { "@type": "ListItem", position: 3, name: f.h1, item: `${BASE}/prestations/${f.slug}` },
       ],
     },
@@ -85,14 +87,15 @@ export default function Page({ params }: { params: { slug: string } }) {
           h1={f.h1}
           intro={f.intro}
           cta={cta}
-          parent={drain ? { titre: "Drainage lymphatique", href: "/soins/drainage-lymphatique" } : undefined}
+          parent={parentDrain}
         />
         <SoinStatement accroche={f.accroche} texte={f.texte} photo={resolveImage(f.detail)} />
         <SoinEffets effets={f.effets} note={null} />
-        <BienfaitsMethode />
+        <BienfaitsMethode description={f.description} />
         {(f.id.endsWith("corps-visage") || f.id === "miracle-face") && <SoinVisage />}
         <SoinGalerie photos={[resolveImage(f.detail), resolveImage(f.image), resolveImage("atelier")]} />
-        <SoinPratique duree={p.duree} zone="Saint-Nazaire et presqu'île guérandaise" methode={SITE.certification} />
+        <SoinPratique duree={p.duree} zone="À domicile, presqu'île guérandaise" methode={SITE.certification} />
+        {f.frequence && <SoinFrequence items={f.frequence} />}
 
         <section id="tarifs-soin" aria-labelledby="tarif-titre" className="px-6 py-28 lg:px-12 lg:py-40">
           <div className="mx-auto max-w-[1100px]">

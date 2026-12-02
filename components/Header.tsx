@@ -49,13 +49,13 @@ export default function Header({ solid = false }: { solid?: boolean }) {
         alt ? "border-b border-brun/10 bg-creme/90 text-cacao backdrop-blur-md" : "bg-transparent text-creme"
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 lg:px-12">
-        <button onClick={() => handleNavClick("/")} aria-label={SITE.name} className="flex items-center gap-3">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-6 py-4 lg:px-12">
+        <button onClick={() => handleNavClick("/")} aria-label={SITE.name} className="flex items-center gap-3 justify-self-start">
           <Image src={alt ? "/images/monogramme-brun.png" : "/images/monogramme-creme.png"} alt="" width={44} height={20} className="h-6 w-auto" priority />
           <span className={`font-display text-xl tracking-[0.18em] ${alt ? "text-brun" : "text-creme"}`}>L&apos;ATELIER</span>
         </button>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-9 justify-self-center lg:flex" aria-label="Navigation principale">
           {NAV_SANS_CADEAU.map((item) => (
             item.label === "Soins" ? (
               <div key={item.href} className="relative" onMouseEnter={() => setDropdownOpen(true)} onMouseLeave={() => setDropdownOpen(false)}>
@@ -77,7 +77,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                     >
                       <ul className="py-2">
                         <li>
-                          <a href="/soins/drainage-lymphatique" className="block px-4 py-2 text-sm text-cacao hover:bg-brun/5">Drainage lymphatique</a>
+                          <a href="/prestations/drainage-lymphatique-corps" className="block px-4 py-2 text-sm text-cacao hover:bg-brun/5">Drainage lymphatique</a>
                         </li>
                         {SEANCES.map((p) => (
                           <li key={p.id}>
@@ -99,6 +99,9 @@ export default function Header({ solid = false }: { solid?: boolean }) {
               </button>
             )
           ))}
+        </nav>
+
+        <div className="hidden items-center justify-self-end gap-4 lg:flex">
           <button
             onClick={() => handleNavClick("/#carte-cadeau")}
             className={`flex items-center gap-2 rounded-full border px-6 py-2.5 text-[0.95rem] font-medium transition duration-300 active:scale-[0.98] ${alt ? "border-brun/30 text-cacao/80 hover:border-brun hover:text-brun" : "border-creme/40 text-creme/80 hover:border-creme hover:text-creme"}`}
@@ -112,9 +115,9 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           >
             Réserver
           </button>
-        </nav>
+        </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="col-start-3 flex items-center justify-self-end gap-3 lg:hidden">
           <button
             onClick={() => handleNavClick("/#carte-cadeau")}
             aria-label="Carte cadeau"
@@ -164,7 +167,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                             exit={{ opacity: 0, height: 0 }}
                             className="mt-2 space-y-1 pl-4"
                           >
-                            <a href="/soins/drainage-lymphatique" onClick={() => setOpen(false)} className="block py-2 text-lg text-cacao/80">Drainage lymphatique</a>
+                            <a href="/prestations/drainage-lymphatique-corps" onClick={() => setOpen(false)} className="block py-2 text-lg text-cacao/80">Drainage lymphatique</a>
                             {SEANCES.map((p) => (
                               <a key={p.id} href={`/prestations/${formuleSlug(p.id)}`} onClick={() => setOpen(false)} className="block py-2 text-lg text-cacao/75">{NOM_SOIN[p.id] ?? p.titre}</a>
                             ))}

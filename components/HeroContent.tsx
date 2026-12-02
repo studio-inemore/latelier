@@ -95,7 +95,7 @@ export default function HeroContent({ photo }: { photo: Photo }) {
           </motion.p>
 
           <motion.p variants={item} className="mt-5 font-display text-[1.3rem] italic leading-snug text-sable font-medium">
-            Cabinet à Saint-Nazaire &middot; À domicile sur la presqu&apos;île guérandaise
+            À domicile sur la presqu&apos;île guérandaise
           </motion.p>
 
           <motion.div variants={item} className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:gap-8">

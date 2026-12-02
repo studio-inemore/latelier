@@ -28,10 +28,10 @@ const business = {
   name: SITE.name,
   description:
     "Drainage lymphatique du corps et du visage, à domicile sur la presqu'île guérandaise. Praticienne certifiée Méthode Renata França.",
-  address: { "@type": "PostalAddress", addressLocality: "Saint-Nazaire", addressRegion: "Pays de la Loire", addressCountry: "FR" },
+  address: { "@type": "PostalAddress", addressLocality: "Guérande", addressRegion: "Pays de la Loire", addressCountry: "FR" },
   image: "/images/logo-brun.png",
   areaServed: [
-    { "@type": "City", name: "Saint-Nazaire" },
+    { "@type": "City", name: "Guérande" },
     { "@type": "Place", name: "Presqu'île guérandaise" },
   ],
   ...(sameAs.length > 0 && { sameAs }),

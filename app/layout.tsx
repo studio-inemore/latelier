@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "L'Atelier Lift & Drainage",
-    title: "Drainage lymphatique à Saint-Nazaire et Guérande | L'Atelier Lift & Drainage",
+    title: "Drainage lymphatique à domicile | Presqu'île guérandaise | L'Atelier Lift & Drainage",
     description: "Drainage lymphatique du corps et du visage, à domicile sur la presqu'île guérandaise. Certifiée Méthode Renata França.",
   },
-  title: "Drainage lymphatique à Saint-Nazaire et Guérande | L'Atelier Lift & Drainage",
+  title: "Drainage lymphatique à domicile | Presqu'île guérandaise | L'Atelier Lift & Drainage",
   description:
     "Drainage lymphatique du corps et du visage, à domicile sur la presqu'île guérandaise. Praticienne certifiée Méthode Renata França. Réservation en ligne et cartes cadeaux.",
 };

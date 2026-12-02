@@ -62,7 +62,7 @@ export default function Tarifs() {
                 Séances et <em className="font-normal italic text-brun">cures</em>
               </h2>
               <p className="mt-6 max-w-[34ch] text-[0.95rem] leading-relaxed text-cacao/75">
-                La cure étale quatre séances sur quatre mois, pour un résultat qui s&apos;installe dans la durée.
+                La cure étale cinq séances sur cinq mois, pour un résultat qui s&apos;installe dans la durée.
               </p>
 
               <div role="tablist" aria-label="Type de formule" className={`mt-10 ${TABS.length > 1 ? "inline-flex" : "hidden"} rounded-full border border-brun/25 p-1`}>

@@ -13,6 +13,8 @@ export type Formule = {
   effets: Effet[];
   image: ImageKey;
   detail: ImageKey;
+  description?: string;
+  frequence?: { icone: "activer" | "entretenir" | "saison" | "evenement"; titre: string; texte: string }[];
 };
 
 const SLUGS: Record<string, string> = {
@@ -33,11 +35,20 @@ const ALL: Prestation[] = [...SEANCES, ...CURES];
 const get = (id: string) => ALL.find((p) => p.id === id)!;
 
 /** Contenu propre à chaque séance à l'unité (sans les cures) */
-const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey }> = {
+const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey; description?: string; frequence?: Formule["frequence"] }> = {
   corps: {
     h1: "Drainage lymphatique du corps",
     accroche: "Un drainage complet du corps, des jambes jusqu'au dos.",
-    texte: ["Un drainage complet du corps : jambes, ventre, bras, dos.", "Technique manuelle de la Méthode Renata França, qui stimule la circulation lymphatique."],
+    texte: [
+      "Un drainage complet du corps : jambes, ventre, bras, dos.",
+      "Technique manuelle de la Méthode Renata França, qui stimule la circulation lymphatique.",
+      "Je travaille sur l'ensemble du corps (jambes, ventre, bras, dos), sur des zones ciblées ou en incluant le visage. Chaque séance s'adapte à votre morphologie et à vos besoins.",
+      "Cette méthode brésilienne, créée par Renata França, se caractérise par des gestes dynamiques et volontaires qui stimulent les ganglions lymphatiques de manière ciblée.",
+      "Ce pompage rythmique des ganglions permet un drainage profond de l'organisme, facilitant l'évacuation des toxines et réduisant la rétention d'eau dans les tissus.",
+      "Dès la première séance, vous ressentirez un allègement et votre peau sera plus tonique. Les effets s'installent progressivement au fil des soins.",
+      "Le soin se déroule dans une ambiance apaisante, directement chez vous sur la presqu'île guérandaise.",
+      "Avant chaque séance, nous prenons le temps d'échanger sur vos attentes et de vérifier l'absence de contre-indications. Votre soin est adapté à votre morphologie.",
+    ],
     effets: [
       { icone: "jambes", titre: "Les jambes", texte: "Un drainage ciblé" },
       { icone: "ventre", titre: "Le ventre", texte: "Un massage drainant" },
@@ -45,6 +56,14 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "drainage",
     detail: "drainage2",
+    description:
+      "Le drainage lymphatique Renata França est une méthode innovante de massage manuel, développée par l'esthéticienne brésilienne Renata França. Contrairement aux techniques traditionnelles, elle combine des manœuvres dynamiques, rapides et fermes, avec des pressions ciblées et un pompage rythmique des ganglions. Ce soin favorise un drainage lymphatique en profondeur, permettant une élimination efficace des toxines, une réduction de la rétention d'eau, et une amélioration visible de la qualité de la peau dès la première séance.",
+    frequence: [
+      { icone: "activer", titre: "Activer", texte: "Pour des résultats rapides et durables : une cure de 5 séances, étalées sur 5 à 8 semaines selon votre évolution, pour relancer le métabolisme." },
+      { icone: "entretenir", titre: "Entretenir", texte: "Une séance toutes les 4 à 6 semaines, pour conserver les résultats dans la durée." },
+      { icone: "saison", titre: "Détox de saison", texte: "Une séance à chaque changement de saison, soit une par trimestre, pour une action détoxifiante sur le corps." },
+      { icone: "evenement", titre: "Événements", texte: "Mariage, anniversaire, fête ou vacances : une séance avant la date pour vous sentir légère et à l'aise." },
+    ],
   },
   "corps-visage": {
     h1: "Drainage lymphatique corps et visage",
@@ -77,7 +96,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     effets: [
       { icone: "ventre", titre: "Le ventre", texte: "Un massage drainant ciblé" },
       { icone: "duree", titre: "40 minutes", texte: "Une séance courte" },
-      { icone: "lieu", titre: "Cabinet ou domicile", texte: "Où vous préférez" },
+      { icone: "lieu", titre: "À domicile", texte: "Sur la presqu'île guérandaise" },
     ],
     image: "ventre",
     detail: "drainage2",
@@ -132,6 +151,8 @@ export const FORMULES: Formule[] = [...SEANCES, ...CURES].map((p) => {
       : base.effets,
     image: base.image,
     detail: base.detail,
+    description: base.description,
+    frequence: base.frequence,
   };
 });
 

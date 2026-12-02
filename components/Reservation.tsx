@@ -448,20 +448,7 @@ export default function Reservation() {
                         </ul>
                       </div>
 
-                      {/* 2. Le lieu : uniquement à domicile */}
-                      <div>
-                        <h3 className={label}>Où souhaitez-vous le soin ?</h3>
-                        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                          <li>
-                            <div className={`${tuile} h-full w-full border-creme bg-creme text-cacao`}>
-                              <span className="block font-display text-xl leading-snug">À domicile</span>
-                              <span className={`mt-1 block text-[0.88rem] leading-snug text-cacao/75`}>{SITE.zone}. Frais de déplacement calculés au kilomètre.</span>
-                            </div>
-                          </li>
-                        </ul>
-                      </div>
-
-                      {/* 3. Le créneau */}
+                      {/* 2. Le créneau */}
                       <div>
                         <h3 className={label}>Votre créneau{onglet === "cure" ? " pour la première séance" : ""}</h3>
                         {chargement && <p className="mt-6 text-[0.9rem] text-creme/65">Consultation de l&apos;agenda…</p>}
@@ -553,7 +540,7 @@ export default function Reservation() {
                             <label className="block"><span className={label}>Nom et prénom</span><input className={champ} value={form.nom} onChange={set("nom")} autoComplete="name" /></label>
                             <label className="block"><span className={label}>Téléphone</span><input type="tel" className={champ} value={form.tel} onChange={(e) => { const val = e.target.value.replace(/\D/g, ""); set("tel")({ target: { value: val } } as React.ChangeEvent<HTMLInputElement>); }} placeholder="06 12 34 56 78" autoComplete="tel" /></label>
                             <label className="block"><span className={label}>E-mail</span><input type="email" className={champ} value={form.email} onChange={set("email")} autoComplete="email" /></label>
-                            <label className="block"><span className={label}>Adresse du soin</span><input className={champ} value={form.adresse} onChange={set("adresse")} onBlur={calculerFrais} placeholder="Ex: 12 rue de la République, 44600 Saint-Nazaire" autoComplete="street-address" /></label>
+                            <label className="block"><span className={label}>Adresse du soin</span><input className={champ} value={form.adresse} onChange={set("adresse")} onBlur={calculerFrais} placeholder="Ex: 12 rue de la République, 44340 Bouguenais" autoComplete="street-address" /></label>
                           </div>
 
                           <p className="mt-5 max-w-[56ch] text-[0.9rem] leading-relaxed text-creme/65" aria-live="polite">

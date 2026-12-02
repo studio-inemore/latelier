@@ -6,7 +6,7 @@ import { PAS_DE_GROSSESSE } from "@/lib/contre-indications";
 
 export default function SoinPratique({ duree, zone, methode }: { duree: string; zone: string; methode: string }) {
   const items = [
-    { Icon: House, k: "Lieu", v: "Cabinet ou domicile" },
+    { Icon: House, k: "Lieu", v: "À domicile" },
     { Icon: MapPin, k: "Zone", v: zone },
     { Icon: Clock, k: "Durée", v: duree },
     { Icon: SealCheck, k: "Méthode", v: methode },
