@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-creme text-cacao font-sans antialiased;
+  }
+  ::selection { background: #A8695A; color: #EBDBCE; }
+  :focus-visible { outline: 1px solid #A8695A; outline-offset: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Mode dyslexie : police plus lisible et espacement */
+:root[data-font-family-base="true"] {
+  font-family: var(--font-dyslexic), system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+/* Texte agrandi */
+:root[data-font-size-base="true"] {
+  font-size: var(--font-size-base, 18px);
+}
+
+/* Contraste élevé */
+.high-contrast {
+  --contrast: high;
+}
+.high-contrast body {
+  background: #000;
+  color: #fff;
+}
+.high-contrast .text-cacao { color: #fff !important; }
+.high-contrast .text-creme { color: #000 !important; }
+.high-contrast .bg-cacao { background: #fff !important; }
+.high-contrast .bg-creme { background: #000 !important; }
+
+/* Impression de la carte cadeau : fonds conservés, éléments du site masqués */
+.carte-visuel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+  .carte-mobile { display: none !important; }
+  .carte-bureau { display: block !important; width: 297mm !important; height: 210mm !important; aspect-ratio: auto !important; border-radius: 0 !important; box-shadow: none !important; }
+}
