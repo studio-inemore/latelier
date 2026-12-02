@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Asap, Cormorant_Garamond, Lexend } from "next/font/google";
+import { Asap, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -12,11 +12,6 @@ const display = Cormorant_Garamond({
 const sans = Asap({
   subsets: ["latin"],
   variable: "--font-sans",
-});
-// Police pour accessibilité dyslexie (Lexend est conçue pour la lisibilité)
-const dyslexic = Lexend({
-  subsets: ["latin"],
-  variable: "--font-dyslexic",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${sans.variable} ${dyslexic.variable}`}>
+    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

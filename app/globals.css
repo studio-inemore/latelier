@@ -16,31 +16,6 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* Mode dyslexie : police plus lisible et espacement */
-:root[data-font-family-base="true"] {
-  font-family: var(--font-dyslexic), system-ui, sans-serif;
-  letter-spacing: 0.05em;
-  line-height: 1.8;
-}
-
-/* Texte agrandi */
-:root[data-font-size-base="true"] {
-  font-size: var(--font-size-base, 18px);
-}
-
-/* Contraste élevé */
-.high-contrast {
-  --contrast: high;
-}
-.high-contrast body {
-  background: #000;
-  color: #fff;
-}
-.high-contrast .text-cacao { color: #fff !important; }
-.high-contrast .text-creme { color: #000 !important; }
-.high-contrast .bg-cacao { background: #fff !important; }
-.high-contrast .bg-creme { background: #000 !important; }
-
 /* Impression de la carte cadeau : fonds conservés, éléments du site masqués */
 .carte-visuel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media print {

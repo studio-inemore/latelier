@@ -8,7 +8,8 @@ import { Gift, List, X, CaretDown } from "@phosphor-icons/react";
 import { SITE } from "@/lib/site";
 import { SEANCES } from "@/lib/tarifs";
 import { formuleSlug } from "@/lib/formules";
-import AccessibilityButton from "./AccessibilityButton";
+
+const NAV_SANS_CADEAU = SITE.nav.filter((item) => item.label !== "Carte cadeau");
 
 const NOM_SOIN: Record<string, string> = { corps: "Drainage du corps", "corps-visage": "Corps et visage", jambes: "Jambes", ventre: "Ventre", "miracle-face": "Miracle Face", remodelage: "Remodelage" };
 
@@ -55,7 +56,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
         </button>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Navigation principale">
-          {SITE.nav.map((item) => (
+          {NAV_SANS_CADEAU.map((item) => (
             item.label === "Soins" ? (
               <div key={item.href} className="relative" onMouseEnter={() => setDropdownOpen(true)} onMouseLeave={() => setDropdownOpen(false)}>
                 <button
@@ -99,12 +100,18 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             )
           ))}
           <button
+            onClick={() => handleNavClick("/#carte-cadeau")}
+            className={`flex items-center gap-2 rounded-full border px-6 py-2.5 text-[0.95rem] font-medium transition duration-300 active:scale-[0.98] ${alt ? "border-brun/30 text-cacao/80 hover:border-brun hover:text-brun" : "border-creme/40 text-creme/80 hover:border-creme hover:text-creme"}`}
+          >
+            <Gift size={18} weight="light" aria-hidden />
+            Carte cadeau
+          </button>
+          <button
             onClick={() => handleNavClick("/#reserver")}
             className={`rounded-full border px-6 py-2.5 text-[0.95rem] font-medium transition duration-300 active:scale-[0.98] ${alt ? "border-cacao text-cacao hover:bg-cacao hover:text-creme" : "border-creme/70 text-creme hover:bg-creme hover:text-cacao"}`}
           >
             Réserver
           </button>
-          <AccessibilityButton />
         </nav>
 
         <div className="flex items-center gap-3 lg:hidden">
@@ -138,7 +145,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             aria-label="Navigation mobile"
           >
             <ul className="flex flex-col">
-              {SITE.nav.map((item) => (
+              {NAV_SANS_CADEAU.map((item) => (
                 <li key={item.href} className="border-b border-brun/10">
                   {item.label === "Soins" ? (
                     <div className="py-4">
@@ -185,9 +192,6 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                 <Gift size={20} weight="light" aria-hidden />
                 Carte cadeau
               </button>
-            </div>
-            <div className="mt-4 flex justify-center">
-              <AccessibilityButton />
             </div>
           </motion.nav>
         )}
