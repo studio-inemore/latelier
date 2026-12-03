@@ -31,29 +31,18 @@ async function getCalendarClient(): Promise<any | null> {
 }
 
 export async function busyIntervalsGoogle(start: Date, end: Date): Promise<Interval[]> {
-  if (!googleConfigured()) {
-    console.log("[calendar-google] Not configured");
-    return [];
-  }
+  if (!googleConfigured()) return [];
 
   try {
-    console.log("[calendar-google] Fetching busy intervals from", start.toISOString(), "to", end.toISOString());
     const calendar = await getCalendarClient();
-    if (!calendar) {
-      console.log("[calendar-google] Failed to get calendar client");
-      return [];
-    }
+    if (!calendar) return [];
 
     const calendarId = process.env.GOOGLE_CALENDAR_ID!;
     const busyCalendars = process.env.GOOGLE_BUSY_CALENDARS?.split(",").map(c => c.trim()) || [calendarId];
 
-    console.log("[calendar-google] Calendar ID:", calendarId);
-    console.log("[calendar-google] Busy calendars:", busyCalendars);
-
     const intervals: Interval[] = [];
 
     for (const calId of busyCalendars) {
-      console.log("[calendar-google] Querying calendar:", calId);
       const response = await calendar.freebusy.query({
         requestBody: {
           timeMin: start.toISOString(),
@@ -61,8 +50,6 @@ export async function busyIntervalsGoogle(start: Date, end: Date): Promise<Inter
           items: [{ id: calId }],
         },
       });
-
-      console.log("[calendar-google] Response for", calId, ":", JSON.stringify(response.data, null, 2));
 
       if (response.data.calendars?.[calId]?.busy) {
         for (const busy of response.data.calendars[calId].busy) {
@@ -76,7 +63,6 @@ export async function busyIntervalsGoogle(start: Date, end: Date): Promise<Inter
       }
     }
 
-    console.log("[calendar-google] Found", intervals.length, "busy intervals");
     return intervals;
   } catch (error) {
     console.error("[calendar-google] Error fetching busy intervals:", error);
@@ -93,20 +79,16 @@ export async function createBookingGoogle(e: {
   description: string;
 }): Promise<string> {
   if (!googleConfigured()) {
-    console.log("[calendar-google] Not configured, returning ICS");
     return buildEventIcs(e);
   }
 
   try {
-    console.log("[calendar-google] Creating booking:", e.summary);
     const calendar = await getCalendarClient();
     if (!calendar) {
-      console.log("[calendar-google] Failed to get calendar client");
       return buildEventIcs(e);
     }
 
     const calendarId = process.env.GOOGLE_CALENDAR_ID!;
-    console.log("[calendar-google] Inserting event into calendar:", calendarId);
 
     // Ne pas spécifier l'ID - Google le générera automatiquement
     await calendar.events.insert({
@@ -133,7 +115,6 @@ export async function createBookingGoogle(e: {
       },
     });
 
-    console.log("[calendar-google] Event created successfully");
     // Retourne le fichier .ics pour l'e-mail de confirmation
     return buildEventIcs(e);
   } catch (error) {

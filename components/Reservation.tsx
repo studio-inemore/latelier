@@ -230,7 +230,6 @@ export default function Reservation() {
   };
 
   const confirmer = async () => {
-    console.log("Fonction confirmer appelée");
     const adresseOk = form.adresse.trim().length >= 10 && form.adresse.includes(",");
     const telValide = form.tel.trim().length >= 10 && /^\d+$/.test(form.tel.trim());
     const emailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
@@ -277,10 +276,7 @@ export default function Reservation() {
     const useStripe = aPayerEff > 0;
     const codeValide = Boolean(form.code.trim());
 
-    console.log("Confirmer - aPayer:", aPayer, "useStripe:", useStripe, "estCure:", estCure, "seancesCure:", seancesCure.length);
-
     if (useStripe) {
-      console.log("Affichage du formulaire de paiement");
       setAfficherPaiement(true);
     } else {
       // Sans paiement (carte cadeau qui couvre tout ou mode demo)
