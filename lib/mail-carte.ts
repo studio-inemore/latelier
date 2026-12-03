@@ -14,7 +14,12 @@ function habillage(titre: string, corps: string) {
 <tr><td style="padding:0 8px 20px;font-family:Georgia,'Times New Roman',serif;font-size:26px;color:${BRUN};">L'Atelier <span style="font-size:18px;font-style:italic;">Lift &amp; Drainage</span></td></tr>
 <tr><td style="padding:0 8px 18px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.15;color:${CACAO};">${titre}</td></tr>
 ${corps}
-<tr><td style="padding:28px 8px 0;font-size:12px;color:${BRUN};">L'Atelier Lift &amp; Drainage, drainage lymphatique, Méthode Renata França</td></tr>
+<tr><td style="padding:32px 8px 0;border-top:1px solid #d9c3b2;margin-top:24px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;color:${CACAO};margin-bottom:4px;">L'Atelier Lift &amp; Drainage</div>
+<div style="font-size:14px;color:${BRUN};margin-bottom:2px;">L'art de prendre soin du visage &amp; du corps</div>
+<div style="font-size:13px;color:${BRUN};margin-bottom:16px;">Drainage lymphatique, Méthode Renata França</div>
+<div style="font-size:13px;"><a href="https://share.google/Bkohjt2O8xbQLwesv" style="color:${BRUN};text-decoration:underline;">Voir notre fiche Google</a></div>
+</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
