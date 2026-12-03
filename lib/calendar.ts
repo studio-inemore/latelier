@@ -47,7 +47,6 @@ export async function slotsRange(fromKey: string, days: number, minutes: number,
   const out: Record<string, string[]> = {};
   for (let i = 0; i < days; i++) {
     const day = new Date(Date.UTC(y, m - 1, d + i));
-    if (day.getUTCDay() === 0) continue; // dimanche fermé
     const [yy, mm, dd] = [day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate()];
     const key = `${yy}-${pad(mm)}-${pad(dd)}`;
     const libres = SLOTS.filter((time) => {

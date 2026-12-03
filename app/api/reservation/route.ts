@@ -25,7 +25,6 @@ function limited(ip: string) {
 const clean = (v: unknown, max = 120) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, max);
 
 export async function POST(req: Request) {
-  if (!calendarConfigured()) return NextResponse.json({ error: "calendar_not_configured" }, { status: 503 });
   if (limited(req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local")) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
   let body: any;
@@ -135,6 +134,14 @@ export async function POST(req: Request) {
     const bookings: { date: string; time: string; uid: string }[] = [];
     let description = "";
     for (const slot of allSlots) {
+      // Re-vérifier le créneau juste avant de créer (évite la race condition)
+      const libres = (await slotsRange(slot.date, 1, soin.minutes, lieu))[slot.date] ?? [];
+      if (!libres.includes(slot.time)) {
+        // Recréditer la carte cadeau si débitée
+        if (carte) await rembourser(carte.code, carte.applique, uid);
+        return NextResponse.json({ error: "slot_taken" }, { status: 409 });
+      }
+
       const dm3 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(slot.date);
       const [y3, mo3, d3] = [Number(dm3![1]), Number(dm3![2]), Number(dm3![3])];
       const [hh3, mm3] = slot.time.split(":").map(Number);

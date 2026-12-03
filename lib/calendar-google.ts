@@ -80,7 +80,7 @@ export async function busyIntervalsGoogle(start: Date, end: Date): Promise<Inter
     return intervals;
   } catch (error) {
     console.error("[calendar-google] Error fetching busy intervals:", error);
-    return [];
+    throw error; // Ne pas retourner [] silencieusement - cela masquerait les erreurs
   }
 }
 
