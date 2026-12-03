@@ -44,14 +44,10 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     h1: "Drainage lymphatique du corps",
     accroche: "Un drainage complet du corps, des jambes jusqu'au dos.",
     texte: [
-      "Un drainage complet du corps : jambes, ventre, bras, dos.",
-      "Technique manuelle de la Méthode Renata França, qui stimule la circulation lymphatique.",
-      "Je travaille sur l'ensemble du corps (jambes, ventre, bras, dos), sur des zones ciblées ou en incluant le visage. Chaque séance s'adapte à votre morphologie et à vos besoins.",
-      "Cette méthode brésilienne, créée par Renata França, se caractérise par des gestes dynamiques et volontaires qui stimulent les ganglions lymphatiques de manière ciblée.",
-      "Ce pompage rythmique des ganglions permet un drainage profond de l'organisme, facilitant l'évacuation des toxines et réduisant la rétention d'eau dans les tissus.",
-      "Dès la première séance, vous ressentirez un allègement et votre peau sera plus tonique. Les effets s'installent progressivement au fil des soins.",
-      "Le soin se déroule dans une ambiance apaisante, directement chez vous sur la presqu'île guérandaise.",
-      "Avant chaque séance, nous prenons le temps d'échanger sur vos attentes et de vérifier l'absence de contre-indications. Votre soin est adapté à votre morphologie.",
+      "Un drainage complet du corps : jambes, ventre, bras, dos. Technique manuelle de la Méthode Renata França, qui stimule la circulation lymphatique.",
+      "Je travaille sur l'ensemble du corps, sur des zones ciblées ou en incluant le visage. Chaque séance s'adapte à votre morphologie et à vos besoins. Cette méthode brésilienne se caractérise par des gestes dynamiques et volontaires qui stimulent les ganglions lymphatiques de manière ciblée.",
+      "Ce pompage rythmique des ganglions permet un drainage profond de l'organisme, facilitant l'évacuation des toxines et réduisant la rétention d'eau. Dès la première séance, vous ressentirez un allègement et votre peau sera plus tonique.",
+      "Le soin se déroule dans une ambiance apaisante, directement chez vous sur la presqu'île guérandaise. Avant chaque séance, nous échangeons sur vos attentes et vérifions l'absence de contre-indications.",
     ],
     effets: [
       { icone: "jambes", titre: "Les jambes", texte: "Un drainage ciblé" },
@@ -61,7 +57,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     image: "drainage",
     detail: "drainage2",
     description:
-      "Le drainage lymphatique Renata França est une méthode innovante de massage manuel, développée par l'esthéticienne brésilienne Renata França. Contrairement aux techniques traditionnelles, elle combine des manœuvres dynamiques, rapides et fermes, avec des pressions ciblées et un pompage rythmique des ganglions. Ce soin favorise un drainage lymphatique en profondeur, permettant une élimination efficace des toxines, une réduction de la rétention d'eau, et une amélioration visible de la qualité de la peau dès la première séance.",
+      "Développée par l'esthéticienne brésilienne Renata França, cette méthode de massage dynamique allie pressions fermes, rythme rapide et pompage des ganglions. En drainant l'organisme en profondeur, ce soin élimine les toxines, combat la rétention d'eau et améliore visiblement la peau dès le premier rendez-vous.",
     frequence: [
       { icone: "activer", titre: "Activer", texte: "Pour des résultats rapides et durables : une cure de 5 séances, étalées sur 5 à 8 semaines selon votre évolution, pour relancer le métabolisme." },
       { icone: "entretenir", titre: "Entretenir", texte: "Une séance toutes les 4 à 6 semaines, pour conserver les résultats dans la durée." },
