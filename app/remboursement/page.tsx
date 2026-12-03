@@ -30,7 +30,7 @@ const BLOCS: { t: string; p: React.ReactNode }[] = [
     t: "5. Comment demander",
     p: (
       <>
-        Écrivez à {SITE.contact.email || "l'adresse e-mail indiquée sur le site"} ou appelez le {SITE.contact.tel || "numéro indiqué sur le site"} en précisant votre nom, la date du soin et, pour une carte cadeau, le code figurant sur la carte. Un accusé de réception vous sera adressé et le remboursement confirmé par e-mail.
+        Écrivez à atelierliftdrainage@gmail.com ou appelez le {SITE.contact.tel || "numéro indiqué sur le site"} en précisant votre nom, la date du soin et, pour une carte cadeau, le code figurant sur la carte. Un accusé de réception vous sera adressé et le remboursement confirmé par e-mail.
       </>
     ),
   },

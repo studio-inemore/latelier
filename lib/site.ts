@@ -6,7 +6,7 @@ export const SITE = {
   owner: "Sophie Peureux",
   zone: "Presqu'île guérandaise",
   /** À compléter : les champs vides ne s'affichent pas */
-  contact: { email: "atelier@gmail.com", tel: "", instagram: "", facebook: "", tiktok: "" },
+  contact: { email: "atelierliftdrainage@gmail.com", tel: "", instagram: "", facebook: "", tiktok: "" },
   nav: [
     { label: "Soins", href: "/#soins" },
     { label: "Tarifs", href: "/#tarifs" },

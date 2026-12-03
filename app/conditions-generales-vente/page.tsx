@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Conditions générales de vente", ro
 const BLOCS: { t: string; p: React.ReactNode }[] = [
   {
     t: "1. Éditeur et vendeur",
-    p: "L'Atelier Lift & Drainage, entreprise individuelle, SIRET 80441584200025, située à 44350 Guérande, contact : atelier@gmail.com.",
+    p: "L'Atelier Lift & Drainage, entreprise individuelle, SIRET 80441584200025, située à 44350 Guérande, contact : atelierliftdrainage@gmail.com.",
   },
   {
     t: "2. Objet",
