@@ -5,7 +5,9 @@ import { loadStripe, StripeElementsOptions } from "@stripe/stripe-js";
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { CreditCard, AppleLogo, GoogleLogo } from "@phosphor-icons/react";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "");
+const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
+  : null;
 
 interface StripeGiftCardFormProps {
   montant: number;
@@ -137,6 +139,10 @@ export default function StripeGiftCardForm({ montant, metadata, onPaymentSuccess
 
   if (!clientSecret) {
     return <p className="text-cacao/65">Chargement du formulaire de paiement...</p>;
+  }
+
+  if (!stripePromise) {
+    return <p className="text-brun">Le paiement en ligne est momentanément indisponible. Contactez-moi pour finaliser votre commande.</p>;
   }
 
   const options: StripeElementsOptions = {

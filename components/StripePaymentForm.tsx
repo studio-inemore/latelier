@@ -5,7 +5,9 @@ import { loadStripe, StripeElementsOptions, PaymentIntent } from "@stripe/stripe
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { CreditCard, AppleLogo, GoogleLogo } from "@phosphor-icons/react";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "");
+const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
+  : null;
 
 interface StripePaymentFormProps {
   montant: number;
@@ -129,6 +131,10 @@ export default function StripePaymentForm({ montant, soinId, onPaymentSuccess, o
 
   if (!clientSecret) {
     return <p className="text-creme/65">Chargement du formulaire de paiement...</p>;
+  }
+
+  if (!stripePromise) {
+    return <p className="text-sable">Le paiement en ligne est momentanément indisponible. Contactez-moi pour finaliser votre réservation.</p>;
   }
 
   const options: StripeElementsOptions = {

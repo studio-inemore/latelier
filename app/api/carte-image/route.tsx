@@ -4,7 +4,7 @@ export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
 const W = 1200;
-const H = 852; // ratio 1748/1240 de bon-cadeau-vierge.jpg
+const H = 852; // ratio 1748/1240 de bon-cadeau-template.jpg
 const BRUN = "#7A5540";
 const CACAO = "#3A2A22";
 
@@ -41,7 +41,7 @@ export async function GET(req: Request) {
   if (!Number.isFinite(montant) || montant <= 0) return new Response("bad_request", { status: 400 });
 
   const [bg, f1, f2, f3] = await Promise.all([
-    fetch(`${origin}/images/bon-cadeau-vierge.jpg`).then((r) => r.arrayBuffer()),
+    fetch(`${origin}/images/bon-cadeau-template.jpg`).then((r) => r.arrayBuffer()),
     fetch(`${origin}/fonts/cormorant-500.ttf`).then((r) => r.arrayBuffer()),
     fetch(`${origin}/fonts/cormorant-500i.ttf`).then((r) => r.arrayBuffer()),
     fetch(`${origin}/fonts/asap-500.ttf`).then((r) => r.arrayBuffer()),
