@@ -89,7 +89,7 @@ export default function Page({ params }: { params: { slug: string } }) {
           cta={cta}
           parent={parentDrain}
         />
-        <SoinStatement accroche={f.accroche} texte={f.texte} photo={resolveImage(f.detail)} />
+        <SoinStatement accroche={f.accroche} texte={f.texte} photo={resolveImage(f.detail)} largeTexte={f.id === "corps"} />
         <SoinEffets effets={f.effets} note={null} />
         <BienfaitsMethode description={f.description} />
         {(f.id.endsWith("corps-visage") || f.id === "miracle-face") && <SoinVisage />}

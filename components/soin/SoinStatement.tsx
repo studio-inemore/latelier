@@ -18,7 +18,7 @@ function Word({ word, i, n, progress, reduce }: { word: string; i: number; n: nu
   );
 }
 
-export default function SoinStatement({ accroche, texte, photo }: { accroche: string; texte: string[]; photo: Photo }) {
+export default function SoinStatement({ accroche, texte, photo, largeTexte = false }: { accroche: string; texte: string[]; photo: Photo; largeTexte?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = !!useReducedMotion();
   const words = accroche.split(" ");
@@ -53,7 +53,7 @@ export default function SoinStatement({ accroche, texte, photo }: { accroche: st
               En savoir plus
               <span aria-hidden className="text-2xl text-terre transition-transform duration-300 group-open:rotate-45">+</span>
             </summary>
-            <div className="mt-5 max-w-[52ch] space-y-4 text-[0.92rem] leading-relaxed text-cacao/75">
+            <div className={`mt-5 space-y-4 text-[0.92rem] leading-relaxed text-cacao/75 ${largeTexte ? "" : "max-w-[52ch]"}`}>
               {texte.map((t) => (<p key={t}>{t}</p>))}
             </div>
           </details>
