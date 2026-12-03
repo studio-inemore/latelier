@@ -19,6 +19,8 @@ export type Formule = {
   seo: string;
   /** Sous-titre SEO pour la cure associée */
   seoCure?: string;
+  /** Troisième photo de la galerie */
+  img3?: ImageKey;
 };
 
 const SLUGS: Record<string, string> = {
@@ -39,7 +41,7 @@ const ALL: Prestation[] = [...SEANCES, ...CURES];
 const get = (id: string) => ALL.find((p) => p.id === id)!;
 
 /** Contenu propre à chaque séance à l'unité (sans les cures) */
-const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey; description?: string; frequence?: Formule["frequence"]; seo: string; seoCure?: string }> = {
+const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey; description?: string; frequence?: Formule["frequence"]; seo: string; seoCure?: string; img3?: ImageKey }> = {
   corps: {
     h1: "Drainage lymphatique du corps",
     accroche: "Un drainage complet du corps, des jambes jusqu'au dos.",
@@ -55,7 +57,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "corps", titre: "Les bras et le dos", texte: "Pour un soin complet" },
     ],
     image: "drainage",
-    detail: "drainage2",
+    detail: "dos",
     description:
       "Développée par l'esthéticienne brésilienne Renata França, cette méthode de massage dynamique allie pressions fermes, rythme rapide et pompage des ganglions. En drainant l'organisme en profondeur, ce soin élimine les toxines, combat la rétention d'eau et améliore visiblement la peau dès le premier rendez-vous.",
     frequence: [
@@ -66,6 +68,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     seo: "Drainage lymphatique complet du corps à domicile sur la presqu'île guérandaise : jambes, ventre, bras et dos, méthode Renata França.",
     seoCure: "Cure de drainage lymphatique du corps à domicile : cinq soins mensuels pour un résultat durable, méthode Renata França.",
+    img3: "drainage2",
   },
   "corps-visage": {
     h1: "Drainage lymphatique corps et visage",
@@ -77,9 +80,10 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "duree", titre: "Une seule séance", texte: "Du corps aux traits", puces: ["1h20 à 1h30"] },
     ],
     image: "visage",
-    detail: "drainage2",
+    detail: "visage2",
     seo: "Drainage lymphatique du corps et du visage à domicile : soin complet en 1h20, méthode Renata França sur la presqu'île guérandaise.",
     seoCure: "Cure de drainage lymphatique corps et visage à domicile : cinq soins mensuels, méthode Renata França.",
+    img3: "dos3",
   },
   jambes: {
     h1: "Drainage lymphatique des jambes",
@@ -91,9 +95,10 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "eau", titre: "Rétention d'eau", texte: "Une sensation de légèreté" },
     ],
     image: "jambes",
-    detail: "drainage2",
+    detail: "jambe2",
     seo: "Drainage lymphatique des jambes à domicile, 40 minutes : jambes légères et détoxifiées, méthode Renata França.",
     seoCure: "Cure de drainage lymphatique des jambes à domicile : cinq soins mensuels pour des jambes légères, méthode Renata França.",
+    img3: "jambe3",
   },
   ventre: {
     h1: "Massage drainant du ventre",
@@ -105,9 +110,10 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "lieu", titre: "À domicile", texte: "Sur la presqu'île guérandaise" },
     ],
     image: "ventre",
-    detail: "drainage2",
+    detail: "ventre2",
     seo: "Massage drainant du ventre à domicile, 40 minutes, méthode Renata França sur la presqu'île guérandaise.",
     seoCure: "Cure de massage drainant du ventre à domicile : cinq soins mensuels, méthode Renata França.",
+    img3: "ventre3",
   },
   "miracle-face": {
     h1: "Miracle Face, drainage du visage",
@@ -119,8 +125,9 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "eau", titre: "Effet immédiat", texte: "Une bonne mine dès la sortie" },
     ],
     image: "miracle",
-    detail: "drainage2",
+    detail: "visage3",
     seo: "Miracle Face, drainage du visage à domicile, 30 minutes : effet bonne mine immédiat, méthode Renata França.",
+    img3: "visage2",
   },
   remodelage: {
     h1: "Remodelage du corps",
@@ -132,12 +139,13 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "eau", titre: "La cellulite", texte: "Adipeuse et fibreuse" },
     ],
     image: "remodelage",
-    detail: "drainage2",
+    detail: "dos2",
     seo: "Remodelage du corps à domicile, 1h15 : massage tonique contre la cellulite, méthode Renata França.",
+    img3: "dos4",
   },
 };
 
-export const FORMULES: Formule[] = [...SEANCES, ...CURES].map((p) => {
+export const FORMULES: Formule[] = SEANCES.map((p) => {
   const cure = Boolean(p.prixUnitaire5);
   const base = BASE[p.id.replace("cure-", "")];
   const zone = base.h1.replace("Drainage lymphatique ", "drainage lymphatique ").replace("Massage drainant", "massage drainant");
@@ -164,6 +172,7 @@ export const FORMULES: Formule[] = [...SEANCES, ...CURES].map((p) => {
     description: base.description,
     frequence: base.frequence,
     seo: cure && base.seoCure ? base.seoCure : base.seo,
+    img3: base.img3,
   };
 });
 

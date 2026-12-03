@@ -7,7 +7,7 @@ export type Prestation = {
   minutes: number;
   prix: number;
   /** Prix cumulé de 5 séances à l'unité, pour les cures */
-  prixUnitaire5?: number;
+  prixUnitaire5?: number; // ex. pour une séance à 150 € : 750 €
 };
 
 export const SEANCES: Prestation[] = [
@@ -29,7 +29,7 @@ export const CURES: Prestation[] = SEANCES.map((s) => {
     duree: `${s.duree} × 5`,
     minutes: s.minutes,
     prix: prix5,
-    prixUnitaire5: prix5 / 5, // Prix unitaire de la cure pour comparaison
+    prixUnitaire5: s.prix * 5, // Prix de 5 séances à l'unité, pour comparaison avec la cure
   };
 });
 

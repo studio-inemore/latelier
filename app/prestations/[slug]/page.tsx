@@ -42,7 +42,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   if (!f) notFound();
   const p = prestationOf(f.id);
   const autre = prestationOf(counterpartId(f.id));
-  const autreSlug = autre ? formuleSlug(autre.id) : "";
+  const autreHref = autre && autre.id.startsWith("cure-") ? `/?soin=${autre.id}#reserver` : autre ? `/prestations/${formuleSlug(autre.id)}` : "";
   const drain = ["corps", "corps-visage", "jambes", "ventre"].includes(f.id);
   const parentDrain = drain && f.id !== "corps" ? { titre: "Drainage lymphatique", href: "/prestations/drainage-lymphatique-corps" } : undefined;
   const cta = { href: `/?soin=${p.id}#reserver`, label: f.cure ? "Réserver la cure" : "Réserver cette séance" };
@@ -93,7 +93,7 @@ export default function Page({ params }: { params: { slug: string } }) {
         <SoinEffets effets={f.effets} note={null} />
         <BienfaitsMethode description={f.description} />
         {(f.id.endsWith("corps-visage") || f.id === "miracle-face") && <SoinVisage />}
-        <SoinGalerie photos={[resolveImage(f.detail), resolveImage(f.image), resolveImage("atelier")]} />
+        <SoinGalerie photos={[resolveImage(f.detail), resolveImage(f.image), resolveImage(f.img3 ?? "atelier")]} />
         <SoinPratique duree={p.duree} zone="À domicile, presqu'île guérandaise" methode={SITE.certification} />
         {f.frequence && <SoinFrequence items={f.frequence} />}
 
@@ -115,8 +115,8 @@ export default function Page({ params }: { params: { slug: string } }) {
                 </div>
                 <div className="flex flex-col items-start gap-6 md:items-end">
                   <Link href={cta.href} className="rounded-full bg-cacao px-10 py-4 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98]">{cta.label}</Link>
-                  {autre && (<Link href={`/prestations/${autreSlug}`} className="border-b border-cacao/40 pb-1 text-[0.95rem] font-medium text-cacao transition-colors hover:border-terre hover:text-brun">
-                    {f.cure ? `Voir la séance à l'unité, ${eur(autre.prix)}` : `Voir la cure de 5 séances, ${eur(autre.prix)}`}
+                  {autre && (<Link href={autreHref} className="border-b border-cacao/40 pb-1 text-[0.95rem] font-medium text-cacao transition-colors hover:border-terre hover:text-brun">
+                    {f.cure ? `Voir la séance à l'unité, ${eur(autre.prix)}` : `Réserver la cure de 5 séances, ${eur(autre.prix)}`}
                   </Link>)}
                 </div>
               </div>

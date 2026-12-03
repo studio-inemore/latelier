@@ -51,7 +51,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       }`}
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-6 py-4 lg:px-12">
-        <button onClick={() => handleNavClick("/")} aria-label={SITE.name} className="flex items-center gap-3 justify-self-start">
+        <button onClick={() => { setOpen(false); if (pathname === "/") { window.scrollTo({ top: 0, behavior: "smooth" }); } else { router.push("/"); } }} aria-label={SITE.name} className="flex items-center gap-3 justify-self-start">
           <Image src={alt ? "/images/monogramme-brun.png" : "/images/monogramme-creme.png"} alt="" width={44} height={20} className="h-6 w-auto" priority />
           <span className={`font-display text-xl tracking-[0.18em] ${alt ? "text-brun" : "text-creme"}`}>L&apos;ATELIER</span>
         </button>

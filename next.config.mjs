@@ -4,6 +4,10 @@ const nextConfig = {
     return [
       { source: "/soins/drainage-lymphatique", destination: "/prestations/drainage-lymphatique-corps", permanent: true },
       { source: "/soins/:slug", destination: "/prestations/drainage-lymphatique-corps", permanent: true },
+      { source: "/prestations/cure-drainage-lymphatique-corps", destination: "/?soin=cure-corps#reserver", permanent: true },
+      { source: "/prestations/cure-drainage-lymphatique-corps-et-visage", destination: "/?soin=cure-corps-visage#reserver", permanent: true },
+      { source: "/prestations/cure-drainage-lymphatique-jambes", destination: "/?soin=cure-jambes#reserver", permanent: true },
+      { source: "/prestations/cure-massage-drainant-ventre", destination: "/?soin=cure-ventre#reserver", permanent: true },
     ];
   },
   images: {
