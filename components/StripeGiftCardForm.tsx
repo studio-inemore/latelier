@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadStripe, StripeElementsOptions } from "@stripe/stripe-js";
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { CreditCard, AppleLogo, GoogleLogo } from "@phosphor-icons/react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
   ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
@@ -103,9 +104,16 @@ function CheckoutForm({ montant, clientSecret, onPaymentSuccess, onPaymentError,
       <button
         type="submit"
         disabled={!stripe || processing}
-        className="w-full rounded-full bg-terre px-8 py-4 text-[0.95rem] font-medium text-blanc transition hover:bg-brun active:scale-[0.98] disabled:opacity-50 disabled:hover:bg-terre"
+        className="w-full rounded-full bg-terre px-8 py-4 text-[0.95rem] font-medium text-blanc transition hover:bg-brun active:scale-[0.98] disabled:opacity-50 disabled:hover:bg-terre flex items-center justify-center gap-3"
       >
-        {processing ? "Traitement en cours..." : `Payer ${montant.toLocaleString("fr-FR")} €`}
+        {processing ? (
+          <>
+            <CircleNotch size={18} className="animate-spin" />
+            Traitement en cours...
+          </>
+        ) : (
+          `Payer ${montant.toLocaleString("fr-FR")} €`
+        )}
       </button>
     </form>
   );

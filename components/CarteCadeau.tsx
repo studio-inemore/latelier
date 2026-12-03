@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import CarteVisuel from "./CarteVisuel";
 import { CURES, SEANCES, eur } from "@/lib/tarifs";
 import StripeGiftCardForm from "./StripeGiftCardForm";
+import { CircleNotch } from "@phosphor-icons/react";
 
 /**
  * Paiement par Stripe Checkout (/api/carte-cadeau/checkout). Après le paiement, le webhook Stripe crée la carte (code unique)
@@ -55,6 +56,7 @@ export default function CarteCadeau() {
 
   const handlePaymentSuccess = async (paymentIntentId: string) => {
     setEnCours(true);
+    setPaymentProcessing(true);
     try {
       const r = await fetch("/api/carte-cadeau/confirm", {
         method: "POST",
@@ -67,6 +69,13 @@ export default function CarteCadeau() {
       } else {
         setEnvoyee(code());
         setAfficherPaiement(false);
+        // Garder l'utilisateur sur la section carte cadeau
+        setTimeout(() => {
+          const section = document.getElementById("carte-cadeau");
+          if (section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 100);
       }
     } catch {
       setErreur("Le paiement a échoué. Merci de réessayer.");
@@ -104,7 +113,7 @@ export default function CarteCadeau() {
                 <button type="button" onClick={() => setEnvoyee(null)} className="mt-8 border-b border-cacao/40 pb-1 text-[0.95rem] font-medium transition-colors hover:border-terre hover:text-brun">Offrir une autre carte</button>
               </motion.div>
             ) : (
-              <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="mt-12">
+              <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="mt-12" layout>
                 <div className="mt-8">
                   <div className="mb-6">
                     <label className="block mb-3"><span className={label}>Type de prestation</span></label>
@@ -156,8 +165,15 @@ export default function CarteCadeau() {
                 {erreur && <p role="alert" className="mt-6 text-sm text-brun">{erreur}</p>}
                 {!afficherPaiement ? (
                   <>
-                    <button type="button" onClick={envoyer} disabled={enCours} className="mt-10 rounded-full bg-cacao px-9 py-4 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98] disabled:opacity-50">
-                      {enCours ? "Chargement…" : `Payer ${eur(valeur)} et offrir`}
+                    <button type="button" onClick={envoyer} disabled={enCours} className="mt-10 rounded-full bg-cacao px-9 py-4 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">
+                      {enCours ? (
+                        <>
+                          <CircleNotch size={18} className="animate-spin" />
+                          Chargement…
+                        </>
+                      ) : (
+                        `Payer ${eur(valeur)} et offrir`
+                      )}
                     </button>
                     <p className="mt-4 max-w-[48ch] text-[0.85rem] font-normal text-cacao/75">Paiement sécurisé en ligne. La carte est envoyée par e-mail dès la confirmation du paiement.</p>
                   </>
