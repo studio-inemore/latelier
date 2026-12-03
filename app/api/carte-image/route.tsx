@@ -21,9 +21,10 @@ const ZONE = {
   code: { left: "4.06%", top: "92.8%", width: "42%", height: "3.2%" },
 } as const;
 
-const b64 = (buf: ArrayBuffer) => {
+const b64 = (buf: Buffer | ArrayBuffer) => {
+  const arrayBuffer = buf instanceof ArrayBuffer ? buf : buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
   let s = "";
-  const bytes = new Uint8Array(buf);
+  const bytes = new Uint8Array(arrayBuffer);
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(s);
 };
@@ -41,11 +42,13 @@ export async function GET(req: Request) {
   if (!Number.isFinite(montant) || montant <= 0) return new Response("bad_request", { status: 400 });
 
   const [bg, f1, f2, f3] = await Promise.all([
-    fetch(`${origin}/images/bon-cadeau-template.png`).then((r) => r.arrayBuffer()),
-    fetch(`${origin}/fonts/cormorant-500.ttf`).then((r) => r.arrayBuffer()),
-    fetch(`${origin}/fonts/cormorant-500i.ttf`).then((r) => r.arrayBuffer()),
-    fetch(`${origin}/fonts/asap-500.ttf`).then((r) => r.arrayBuffer()),
+    fetch(`${origin}/images/bon-cadeau-template.png`, { cache: "no-store" }).then((r) => r.arrayBuffer()).catch(() => null),
+    fetch(`${origin}/fonts/cormorant-500.ttf`, { cache: "no-store" }).then((r) => r.arrayBuffer()).catch(() => null),
+    fetch(`${origin}/fonts/cormorant-500i.ttf`, { cache: "no-store" }).then((r) => r.arrayBuffer()).catch(() => null),
+    fetch(`${origin}/fonts/asap-500.ttf`, { cache: "no-store" }).then((r) => r.arrayBuffer()).catch(() => null),
   ]);
+
+  if (!bg) return new Response("template_not_found", { status: 502 });
 
   const prix = montant >= 2000 ? eur(montant) : null;
   const nomSoin = vignette(intitule) ? soinDe(intitule) : "à valoir sur le soin de votre choix";
@@ -58,9 +61,9 @@ export async function GET(req: Request) {
           height: "100%",
           display: "flex",
           position: "relative",
-          backgroundImage: `url(data:image/jpeg;base64,${b64(bg)})`,
+          backgroundImage: `url(data:image/png;base64,${b64(bg)})`,
           backgroundSize: "100% 100%",
-          fontFamily: "Cormorant",
+          fontFamily: f1 ? "Cormorant" : "sans-serif",
         }}
       >
         <div
@@ -102,10 +105,10 @@ export async function GET(req: Request) {
       width: W,
       height: H,
       fonts: [
-        { name: "Cormorant", data: f1, weight: 500, style: "normal" },
-        { name: "Cormorant", data: f2, weight: 500, style: "italic" },
-        { name: "Asap", data: f3, weight: 500, style: "normal" },
-      ],
+        ...(f1 ? [{ name: "Cormorant", data: f1, weight: 500, style: "normal" as const }] : []),
+        ...(f2 ? [{ name: "Cormorant", data: f2, weight: 500, style: "italic" as const }] : []),
+        ...(f3 ? [{ name: "Asap", data: f3, weight: 500, style: "normal" as const }] : []),
+      ] as any,
     },
   );
 }
