@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 /**
- * Le bon cadeau est le modèle exact du fichier de design (public/images/bon-cadeau-template.jpg, 1748 x 1240, A4 paysage).
+ * Le bon cadeau est le modèle exact du fichier de design (public/images/bon-cadeau-template.png, 1748 x 1240, A4 paysage).
  * Les informations de la commande s'écrivent par-dessus, aux emplacements vides du modèle :
  *   1 Ce bon donne droit à (montant et soin)   2 Pour   3 De la part de   4 Message   5 Code
  * Pour changer le visuel, remplacer l'image par un nouvel export du même format : les emplacements restent les mêmes.
@@ -41,7 +41,7 @@ export default function CarteVisuel({ montant, soin, pour, de, message, code }: 
         className="carte-bureau relative w-full overflow-hidden rounded-[0.9rem] bg-creme shadow-[0_40px_60px_-36px_rgba(58,42,34,0.55)] lg:rounded-[1.2rem]"
         style={{ aspectRatio: "1748 / 1240", containerType: "inline-size" }}
       >
-        <Image src="/images/bon-cadeau-template.jpg" alt="Bon cadeau L'Atelier Lift & Drainage" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" priority />
+        <Image src="/images/bon-cadeau-template.png" alt="Bon cadeau L'Atelier Lift & Drainage" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" priority />
 
         {/* Pas d'écriture par-dessus sur mobile : le texte y serait trop petit (voir la liste sous la carte) */}
         <div className="hidden sm:block">
