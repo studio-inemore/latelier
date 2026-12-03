@@ -26,7 +26,7 @@ export default function AproposContent({ photo, liens }: { photo: Photo; liens: 
             {photo ? (
               <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             ) : (
-              <p className="absolute bottom-6 left-6 text-sm text-brun">Photo à déposer : apropos.jpg</p>
+              <p className="absolute bottom-6 left-6 text-sm text-brun">Photo à déposer : apropos.png</p>
             )}
           </div>
           <Image src="/images/monogramme-brun.png" alt="" width={220} height={100} aria-hidden className="absolute -right-4 -top-6 w-28 opacity-30 lg:-right-10 lg:w-36" />

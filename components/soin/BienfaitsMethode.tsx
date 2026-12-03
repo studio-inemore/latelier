@@ -33,7 +33,7 @@ export default function BienfaitsMethode({ description }: { description?: string
                   viewport={{ once: true, margin: "-6% 0px" }}
                   transition={{ ...spring, delay: (i % 3) * 0.1 }}
                   whileHover={{ y: -6 }}
-                  className="group flex gap-5 rounded-[1.25rem] bg-creme p-7 shadow-[0_24px_40px_-32px_rgba(58,42,34,0.5)] transition-colors duration-500 hover:bg-cacao lg:rounded-[1.5rem]"
+                  className="group flex flex-col gap-5 rounded-[1.25rem] bg-creme p-7 shadow-[0_24px_40px_-32px_rgba(58,42,34,0.5)] transition-colors duration-500 hover:bg-cacao lg:flex-row lg:rounded-[1.5rem]"
                 >
                   <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sable/60 text-terre transition-colors duration-500 group-hover:bg-creme/10 group-hover:text-sable">
                     <svg viewBox="0 0 56 56" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>

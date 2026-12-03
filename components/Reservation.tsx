@@ -11,7 +11,7 @@ import StripePaymentForm from "./StripePaymentForm";
 /**
  * Parcours en 2 étapes : 1) soin, lieu et créneau sur un seul écran, 2) coordonnées, puis confirmation.
  * Disponibilités et rendez-vous : agenda Google via /api/disponibilites et /api/reservation.
- * Soins exclusivement à domicile, avec frais au kilomètre. Créneaux : lundi au samedi.
+ * Soins exclusivement à domicile, avec frais au kilomètre. Créneaux : tous les jours.
  * Sans variables GOOGLE_* (voir .env.example), le site passe en mode démonstration : rien n'est enregistré.
  * Le paiement reste simulé : à brancher (Stripe, SumUp...).
  */

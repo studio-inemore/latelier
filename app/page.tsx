@@ -34,6 +34,12 @@ const business = {
     { "@type": "City", name: "Guérande" },
     { "@type": "Place", name: "Presqu'île guérandaise" },
   ],
+  openingHoursSpecification: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: day,
+    opens: "09:00",
+    closes: "19:00",
+  })),
   ...(sameAs.length > 0 && { sameAs }),
   priceRange: "65 EUR - 600 EUR",
   makesOffer: [...SEANCES, ...CURES].map((p) => ({

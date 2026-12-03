@@ -82,10 +82,10 @@ export default function Page({ params }: { params: { slug: string } }) {
       <main>
         <SoinHero
           photo={resolveImage(f.image)}
-          kicker={f.cure ? "Cure" : "Séance"}
+          kicker={`${p.duree} · À domicile`}
           titre={f.h1}
           h1={f.h1}
-          intro={f.intro}
+          intro={f.seo}
           cta={cta}
           parent={parentDrain}
         />

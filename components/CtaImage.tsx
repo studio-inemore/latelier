@@ -25,10 +25,10 @@ export default function CtaImage({ photo }: { photo: Photo }) {
         <div className="flex flex-col justify-center px-8 py-12 lg:px-16 lg:py-16">
           <p className="font-display text-[1.3rem] italic text-brun font-medium">Prenez rendez-vous</p>
           <h2 className="mt-3 font-display text-4xl font-light leading-[1.05] text-cacao lg:text-5xl">
-            Réservez votre drainage lymphatique <em className="font-normal italic text-brun">à L&apos;Atelier</em>
+            Réservez votre drainage lymphatique à Guérande chez <em className="font-normal italic text-brun">L&apos;Atelier Lift &amp; Drainage</em>
           </h2>
           <p className="mt-5 max-w-[46ch] text-[1rem] leading-relaxed text-cacao/75">
-            À domicile sur la presqu&apos;île guérandaise, pour le corps et le visage.
+            Retrouvez légèreté et vitalité grâce à la méthode Renata França. Un soin ciblé pour détoxifier votre corps et affiner votre silhouette.
           </p>
           <div className="mt-8">
             <a href="/#reserver" className="inline-block rounded-full bg-cacao px-9 py-3.5 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98]">Réserver mon soin</a>

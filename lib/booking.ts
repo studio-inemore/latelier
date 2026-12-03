@@ -1,6 +1,6 @@
 import { CURES, SEANCES, type Prestation } from "./tarifs";
 
-/** Créneaux de début proposés (heure de Paris). Du lundi au samedi. */
+/** Créneaux de début proposés (heure de Paris). Tous les jours. */
 export const SLOTS = ["09:00", "10:30", "14:00", "15:30", "17:00"];
 export const TZ = "Europe/Paris";
 /** Délai minimal entre la réservation et le soin */
@@ -28,13 +28,13 @@ export function parisDate(y: number, m: number, d: number, hh: number, mm: numbe
   return new Date(utc - (asParis - utc));
 }
 
-export const isOpenDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() !== 0;
+export const isOpenDay = (_y?: number, _m?: number, _d?: number) => true;
 
 export type Lieu = "domicile";
 
 /**
  * Les soins se déroulent uniquement à domicile.
- * Créneaux proposés : lundi au samedi (isOpenDay), horaires SLOTS.
+ * Créneaux proposés : tous les jours (isOpenDay), horaires SLOTS.
  */
 export function lieuDuCreneau(dateKey: string, time: string): Lieu {
   return "domicile";

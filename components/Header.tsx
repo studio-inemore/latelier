@@ -8,6 +8,7 @@ import { Gift, List, X, CaretDown } from "@phosphor-icons/react";
 import { SITE } from "@/lib/site";
 import { SEANCES } from "@/lib/tarifs";
 import { formuleSlug } from "@/lib/formules";
+import AccessibilityButton from "./AccessibilityButton";
 
 const NAV_SANS_CADEAU = SITE.nav.filter((item) => item.label !== "Carte cadeau");
 
@@ -79,7 +80,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                         <li>
                           <a href="/prestations/drainage-lymphatique-corps" className="block px-4 py-2 text-sm text-cacao hover:bg-brun/5">Drainage lymphatique</a>
                         </li>
-                        {SEANCES.map((p) => (
+                        {SEANCES.filter((p) => p.id !== "corps").map((p) => (
                           <li key={p.id}>
                             <a href={`/prestations/${formuleSlug(p.id)}`} className="block px-4 py-2 text-sm text-cacao hover:bg-brun/5">{NOM_SOIN[p.id] ?? p.titre}</a>
                           </li>
@@ -115,6 +116,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           >
             Réserver
           </button>
+          <AccessibilityButton surClair={alt} />
         </div>
 
         <div className="col-start-3 flex items-center justify-self-end gap-3 lg:hidden">
@@ -168,7 +170,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                             className="mt-2 space-y-1 pl-4"
                           >
                             <a href="/prestations/drainage-lymphatique-corps" onClick={() => setOpen(false)} className="block py-2 text-lg text-cacao/80">Drainage lymphatique</a>
-                            {SEANCES.map((p) => (
+                            {SEANCES.filter((p) => p.id !== "corps").map((p) => (
                               <a key={p.id} href={`/prestations/${formuleSlug(p.id)}`} onClick={() => setOpen(false)} className="block py-2 text-lg text-cacao/75">{NOM_SOIN[p.id] ?? p.titre}</a>
                             ))}
                           </motion.div>
@@ -195,6 +197,9 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                 <Gift size={20} weight="light" aria-hidden />
                 Carte cadeau
               </button>
+            </div>
+            <div className="mt-4 flex justify-center">
+              <AccessibilityButton surClair />
             </div>
           </motion.nav>
         )}

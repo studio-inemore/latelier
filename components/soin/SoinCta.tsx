@@ -24,10 +24,10 @@ export default function SoinCta({ photo, titre, cta }: { photo: Photo; titre: st
         <div className="absolute inset-0 bg-cacao/60" aria-hidden />
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 70, damping: 20 }} className="relative z-10">
           <p className="font-display text-[1.3rem] italic leading-snug text-sable font-medium">{titre}</p>
-          <p className="mt-5 font-display text-5xl font-normal leading-[1.02] lg:text-6xl max-w-[22ch] mx-auto">
-            Réservez votre drainage lymphatique <em className="font-normal italic text-sable">à L&apos;Atelier</em>
+          <p className="mt-5 font-display text-4xl font-normal leading-[1.02] lg:text-5xl max-w-[26ch] mx-auto">
+            Réservez votre drainage lymphatique à Guérande chez <em className="font-normal italic text-sable">L&apos;Atelier Lift &amp; Drainage</em>
           </p>
-          <p className="mx-auto mt-5 max-w-[44ch] text-[1rem] text-creme/80">À domicile sur la presqu&apos;île guérandaise.</p>
+          <p className="mx-auto mt-5 max-w-[44ch] text-[1rem] text-creme/80">Retrouvez légèreté et vitalité grâce à la méthode Renata França. Un soin ciblé pour détoxifier votre corps et affiner votre silhouette.</p>
           <Link href={cta.href} className="mt-10 inline-block rounded-full bg-creme px-10 py-4 text-[0.95rem] font-medium text-cacao transition duration-300 hover:bg-sable active:scale-[0.98]">{cta.label}</Link>
         </motion.div>
       </div>

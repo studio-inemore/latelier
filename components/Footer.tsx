@@ -84,7 +84,7 @@ export default async function Footer() {
           <p className="mt-1 font-display text-2xl">{SITE.certification}</p>
           <p className="mt-6 font-display text-[1.3rem] italic text-brun font-medium">Intervention</p>
           <p className="mt-1 font-display text-2xl">À domicile, {SITE.zone.toLowerCase()}</p>
-          <p className="mt-1 text-[0.9rem] text-cacao/75">Du lundi au samedi, sur rendez-vous</p>
+          <p className="mt-1 text-[0.9rem] text-cacao/75">Tous les jours, sur rendez-vous</p>
         </div>
       </div>
       <div className="mx-auto mt-20 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-brun/20 pt-6 text-[0.85rem] text-cacao/75">

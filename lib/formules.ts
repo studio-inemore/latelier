@@ -15,6 +15,10 @@ export type Formule = {
   detail: ImageKey;
   description?: string;
   frequence?: { icone: "activer" | "entretenir" | "saison" | "evenement"; titre: string; texte: string }[];
+  /** Sous-titre SEO du hero */
+  seo: string;
+  /** Sous-titre SEO pour la cure associée */
+  seoCure?: string;
 };
 
 const SLUGS: Record<string, string> = {
@@ -35,7 +39,7 @@ const ALL: Prestation[] = [...SEANCES, ...CURES];
 const get = (id: string) => ALL.find((p) => p.id === id)!;
 
 /** Contenu propre à chaque séance à l'unité (sans les cures) */
-const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey; description?: string; frequence?: Formule["frequence"] }> = {
+const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effets: Effet[]; image: ImageKey; detail: ImageKey; description?: string; frequence?: Formule["frequence"]; seo: string; seoCure?: string }> = {
   corps: {
     h1: "Drainage lymphatique du corps",
     accroche: "Un drainage complet du corps, des jambes jusqu'au dos.",
@@ -64,6 +68,8 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
       { icone: "saison", titre: "Détox de saison", texte: "Une séance à chaque changement de saison, soit une par trimestre, pour une action détoxifiante sur le corps." },
       { icone: "evenement", titre: "Événements", texte: "Mariage, anniversaire, fête ou vacances : une séance avant la date pour vous sentir légère et à l'aise." },
     ],
+    seo: "Drainage lymphatique complet du corps à domicile sur la presqu'île guérandaise : jambes, ventre, bras et dos, méthode Renata França.",
+    seoCure: "Cure de drainage lymphatique du corps à domicile : cinq soins mensuels pour un résultat durable, méthode Renata França.",
   },
   "corps-visage": {
     h1: "Drainage lymphatique corps et visage",
@@ -76,6 +82,8 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "visage",
     detail: "drainage2",
+    seo: "Drainage lymphatique du corps et du visage à domicile : soin complet en 1h20, méthode Renata França sur la presqu'île guérandaise.",
+    seoCure: "Cure de drainage lymphatique corps et visage à domicile : cinq soins mensuels, méthode Renata França.",
   },
   jambes: {
     h1: "Drainage lymphatique des jambes",
@@ -88,6 +96,8 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "jambes",
     detail: "drainage2",
+    seo: "Drainage lymphatique des jambes à domicile, 40 minutes : jambes légères et détoxifiées, méthode Renata França.",
+    seoCure: "Cure de drainage lymphatique des jambes à domicile : cinq soins mensuels pour des jambes légères, méthode Renata França.",
   },
   ventre: {
     h1: "Massage drainant du ventre",
@@ -100,6 +110,8 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "ventre",
     detail: "drainage2",
+    seo: "Massage drainant du ventre à domicile, 40 minutes, méthode Renata França sur la presqu'île guérandaise.",
+    seoCure: "Cure de massage drainant du ventre à domicile : cinq soins mensuels, méthode Renata França.",
   },
   "miracle-face": {
     h1: "Miracle Face, drainage du visage",
@@ -112,6 +124,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "miracle",
     detail: "drainage2",
+    seo: "Miracle Face, drainage du visage à domicile, 30 minutes : effet bonne mine immédiat, méthode Renata França.",
   },
   remodelage: {
     h1: "Remodelage du corps",
@@ -124,6 +137,7 @@ const BASE: Record<string, { h1: string; accroche: string; texte: string[]; effe
     ],
     image: "remodelage",
     detail: "drainage2",
+    seo: "Remodelage du corps à domicile, 1h15 : massage tonique contre la cellulite, méthode Renata França.",
   },
 };
 
@@ -153,6 +167,7 @@ export const FORMULES: Formule[] = [...SEANCES, ...CURES].map((p) => {
     detail: base.detail,
     description: base.description,
     frequence: base.frequence,
+    seo: cure && base.seoCure ? base.seoCure : base.seo,
   };
 });
 

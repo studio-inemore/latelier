@@ -38,7 +38,7 @@ export default function Contact() {
               <div>
                 <dt className={label}>À domicile</dt>
                 <dd className="mt-2 font-display text-2xl">{SITE.zone}</dd>
-                <dd className="mt-1 text-[0.95rem] text-cacao/75">Du lundi au samedi. Frais de déplacement calculés au kilomètre.</dd>
+                <dd className="mt-1 text-[0.95rem] text-cacao/75">Tous les jours, de 9h à 19h. Frais de déplacement calculés au kilomètre.</dd>
               </div>
               {mail && <div><dt className={label}>E-mail</dt><dd className="mt-2 font-display text-2xl"><a className="hover:text-brun" href={`mailto:${mail}`}>{mail}</a></dd></div>}
               {tel && <div><dt className={label}>Téléphone</dt><dd className="mt-2 font-display text-2xl"><a className="hover:text-brun" href={`tel:${String(tel).replace(/\s/g, "")}`}>{tel}</a></dd></div>}

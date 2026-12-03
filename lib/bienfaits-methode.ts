@@ -12,7 +12,6 @@ export const BIENFAITS_METHODE_INTRO = "Cette méthode offre une multitude de bi
 
 export const BIENFAITS_METHODE: BienfaitMethode[] = [
   { icone: "technique", titre: "Une technique reconnue", texte: "Une technique reconnue pour affiner votre silhouette et offrir à votre corps une cure de légèreté grâce à un massage manuel unique." },
-  { icone: "silhouette", titre: "Une silhouette affinée", texte: "Le corps s'affine séance après séance." },
   { icone: "legerete", titre: "Une légèreté immédiate", texte: "Une sensation de légèreté qui se ressent dès la fin du soin." },
   { icone: "eau", titre: "Moins de rétention d'eau", texte: "L'excès de lymphe quitte les tissus : les œdèmes et les gonflements s'apaisent, les jambes lourdes s'allègent." },
   { icone: "circulation", titre: "Une meilleure circulation", texte: "La circulation lymphatique et sanguine est stimulée : les toxines s'évacuent, le système immunitaire est soutenu, les tissus sont mieux oxygénés." },

@@ -15,7 +15,7 @@ export const IMAGES = {
   drainage2: { file: "soin-drainage-2.jpg", alt: "Gestes de drainage lymphatique sur le corps", search: "lymphatic drainage massage detail hands skin soft light" },
   miracle: { file: "soin-miracle-face.jpg", alt: "Miracle Face, drainage du visage", search: "face lymphatic massage cheek jaw hands", fallback: "visage" },
   remodelage: { file: "soin-remodelage.jpg", alt: "Remodelage du corps", search: "body sculpting massage thigh hands oil", fallback: "drainage2" },
-  apropos: { file: "apropos.jpg", alt: "Portrait de la praticienne", search: "PHOTO RÉELLE de la praticienne (portrait, lumière douce, tons chauds)" },
+  apropos: { file: "apropos.png", alt: "Portrait de la praticienne", search: "PHOTO RÉELLE de la praticienne (portrait, lumière douce, tons chauds)" },
   citation: { file: "citation.jpg", alt: "Mains sur les jambes pendant un soin", search: "massage hands legs oil soft light wide" },
   atelier: { file: "atelier.jpg", alt: "Cabine de soin lumineuse", search: "spa treatment room beige linen minimal" },
 } as const;

@@ -24,7 +24,7 @@ export default function Lieux() {
             <h3 className="mt-8 font-display text-4xl leading-tight text-cacao">À domicile, {SITE.zone.toLowerCase()}</h3>
             <p className="mt-4 max-w-[44ch] text-[1.05rem] leading-relaxed text-cacao/75">Je me déplace chez vous pour chaque soin. Les frais de déplacement sont calculés au kilomètre et indiqués avant le règlement.</p>
             <ul className="mt-6 flex flex-wrap gap-2.5">
-              <li className="flex items-center gap-2 rounded-full border border-brun/30 px-4 py-2 text-[0.92rem] text-cacao"><CalendarCheck size={18} weight="light" className="text-terre" aria-hidden />Du lundi au samedi</li>
+              <li className="flex items-center gap-2 rounded-full border border-brun/30 px-4 py-2 text-[0.92rem] text-cacao"><CalendarCheck size={18} weight="light" className="text-terre" aria-hidden />Tous les jours, de 9h à 19h</li>
             </ul>
             <div className="mt-auto pt-10">
               <a href="/#reserver" data-lieu="domicile" className="rounded-full bg-cacao px-8 py-3.5 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98]">Réserver à domicile</a>
