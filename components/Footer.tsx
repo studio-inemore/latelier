@@ -89,8 +89,11 @@ export default async function Footer() {
       </div>
       <div className="mx-auto mt-20 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-brun/20 pt-6 text-[0.85rem] text-cacao/75">
         <p>&copy; {new Date().getFullYear()} {SITE.name}</p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           <a href="/#contre-indications" className="transition-colors hover:text-brun">Contre-indications</a>
+          <a href="/conditions-generales-vente" className="transition-colors hover:text-brun">CGV</a>
+          <a href="/remboursement" className="transition-colors hover:text-brun">Remboursements</a>
+          <a href="/politique-cookies" className="transition-colors hover:text-brun">Cookies</a>
           <a href="/mentions-legales" className="transition-colors hover:text-brun">Mentions légales</a>
         </div>
       </div>

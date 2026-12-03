@@ -38,6 +38,7 @@ export default function CarteCadeau() {
   const [envoyee, setEnvoyee] = useState<string | null>(null);
   const [afficherPaiement, setAfficherPaiement] = useState(false);
   const [paymentProcessing, setPaymentProcessing] = useState(false);
+  const [cgvOk, setCgvOk] = useState(false);
   const aujourdhui = new Date().toISOString().slice(0, 10);
   const dansUnAn = new Date(Date.now() + 365 * 86400_000).toISOString().slice(0, 10);
 
@@ -48,6 +49,10 @@ export default function CarteCadeau() {
   const envoyer = async () => {
     if (!pour.trim() || !de.trim() || !email.includes("@") || !emailAcheteur.includes("@")) {
       setErreur("Merci de renseigner les deux prénoms et les deux adresses e-mail.");
+      return;
+    }
+    if (!cgvOk) {
+      setErreur("Merci d'accepter les conditions générales de vente pour continuer.");
       return;
     }
     setErreur("");
@@ -110,7 +115,7 @@ export default function CarteCadeau() {
                 <p className="mt-4 max-w-[46ch] text-[0.95rem] font-normal leading-relaxed text-cacao/75">
                   {pour} la recevra par e-mail à l&apos;adresse {email}{date ? `, le ${new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}` : ""}. {demo ? " (Mode démonstration : aucun paiement ni envoi réel.)" : ""} Code de la carte : <span className="tracking-[0.12em] text-cacao">{envoyee}</span>
                 </p>
-                <button type="button" onClick={() => setEnvoyee(null)} className="mt-8 border-b border-cacao/40 pb-1 text-[0.95rem] font-medium transition-colors hover:border-terre hover:text-brun">Offrir une autre carte</button>
+                <button type="button" onClick={() => { setEnvoyee(null); setCgvOk(false); }} className="mt-8 border-b border-cacao/40 pb-1 text-[0.95rem] font-medium transition-colors hover:border-terre hover:text-brun">Offrir une autre carte</button>
               </motion.div>
             ) : (
               <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} className="mt-12" layout>
@@ -163,6 +168,12 @@ export default function CarteCadeau() {
                 </div>
 
                 {erreur && <p role="alert" className="mt-6 text-sm text-brun">{erreur}</p>}
+                <label className="mt-8 flex max-w-[48ch] cursor-pointer items-start gap-3 text-[0.85rem] leading-relaxed text-cacao/75">
+                  <input type="checkbox" checked={cgvOk} onChange={(e) => setCgvOk(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-brun" />
+                  <span>
+                    J&apos;ai lu et j&apos;accepte les <a href="/conditions-generales-vente" target="_blank" className="underline underline-offset-4 hover:text-brun">conditions générales de vente</a>. La carte cadeau est remboursable sous 14 jours si elle n&apos;a pas été utilisée (voir la <a href="/remboursement" target="_blank" className="underline underline-offset-4 hover:text-brun">politique d&apos;annulation</a>).
+                  </span>
+                </label>
                 {!afficherPaiement ? (
                   <>
                     <button type="button" onClick={envoyer} disabled={enCours} className="mt-10 rounded-full bg-cacao px-9 py-4 text-[0.95rem] font-medium text-creme transition duration-300 hover:bg-brun active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3">

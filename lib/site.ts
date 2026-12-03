@@ -3,10 +3,10 @@ export const SITE = {
   baseline: "L'art de prendre soin du visage & du corps",
   certification: "Méthode Renata França",
   /** Signature de la citation (reprise de votre visuel), à modifier au besoin */
-  owner: "Sophie",
+  owner: "Sophie Peureux",
   zone: "Presqu'île guérandaise",
   /** À compléter : les champs vides ne s'affichent pas */
-  contact: { email: "", tel: "", instagram: "", facebook: "", tiktok: "" },
+  contact: { email: "atelier@gmail.com", tel: "", instagram: "", facebook: "", tiktok: "" },
   nav: [
     { label: "Soins", href: "/#soins" },
     { label: "Tarifs", href: "/#tarifs" },

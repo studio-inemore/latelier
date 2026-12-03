@@ -5,10 +5,10 @@ export const metadata: Metadata = { title: "Mentions légales", robots: { index:
 
 // À compléter avec les informations réelles de l'entreprise avant la mise en ligne.
 const BLOCS = [
-  { t: "Éditeur du site", p: `${SITE.name}. Forme juridique, SIRET, adresse du siège et contact : à compléter.` },
-  { t: "Responsable de la publication", p: `${SITE.owner}.` },
-  { t: "Hébergeur", p: "Nom, adresse et contact de l'hébergeur : à compléter." },
-  { t: "Données personnelles", p: "Les informations saisies pour une réservation, une carte cadeau ou un message servent uniquement à répondre à votre demande. Détail des droits d'accès et de rectification : à compléter." },
+  { t: "Éditeur du site", p: "L'Atelier Lift & Drainage, entreprise individuelle, SIRET 80441584200025, située à 44350 Guérande." },
+  { t: "Responsable de la publication", p: "Sophie Peureux." },
+  { t: "Hébergeur", p: "Vercel Inc., 340 S Lemon Ave #4133, San Francisco, CA 94107, États-Unis. Contact : support@vercel.com." },
+  { t: "Données personnelles", p: "Les informations saisies pour une réservation, une carte cadeau ou un message servent uniquement à répondre à votre demande (organisation du soin, envoi de la carte cadeau, communication). Elles ne sont ni vendues ni cédées à des tiers, sauf aux prestataires techniques indispensables (hébergement Vercel, agenda Google, e-mail Gmail, paiement Stripe). Le client dispose d'un droit d'accès, de rectification et de suppression de ses données ; pour l'exercer, écrire à atelier@gmail.com." },
 ];
 
 export default function Page() {

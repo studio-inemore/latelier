@@ -103,6 +103,7 @@ export default function Reservation() {
   const [mailEnvoye, setMailEnvoye] = useState(false);
   const [afficherPaiement, setAfficherPaiement] = useState(false);
   const [paymentProcessing, setPaymentProcessing] = useState(false);
+  const [cgvOk, setCgvOk] = useState(false);
 
   const soin = ALL.find((p) => p.id === soinId)!;
   const estCure = soin.id.startsWith("cure-");
@@ -246,6 +247,10 @@ export default function Reservation() {
       }
       return;
     }
+    if (!cgvOk) {
+      setErreur("Merci d'accepter les conditions générales de vente pour confirmer votre réservation.");
+      return;
+    }
     setErreur("");
     // Solde de la carte : état déjà vérifié, ou vérification à la volée
     let soldeCarte: number | undefined = carteInfo.etat === "ok" ? carteInfo.solde : undefined;
@@ -385,6 +390,7 @@ export default function Reservation() {
     setAfficherPaiement(false);
     setPaymentProcessing(false);
     setErreur("");
+    setCgvOk(false);
   };
 
   return (
@@ -570,6 +576,13 @@ export default function Reservation() {
 
                           <p className="mt-10 max-w-[58ch] text-[0.85rem] leading-relaxed text-creme/65">En réservant, vous confirmez ne présenter aucun des cas à différer et fournir un certificat médical si votre situation l&apos;exige (voir les <a href="/#contre-indications" className="underline underline-offset-4 hover:text-sable">contre-indications</a>). Je ne prends pas en charge les femmes enceintes.</p>
                           <p className="mt-4 max-w-[58ch] text-[0.8rem] leading-relaxed text-creme/65">Le règlement sécurisé est effectué via Stripe. Paiement par carte bancaire.</p>
+
+                          <label className="mt-8 flex max-w-[58ch] cursor-pointer items-start gap-3 text-[0.85rem] leading-relaxed text-creme/75">
+                            <input type="checkbox" checked={cgvOk} onChange={(e) => setCgvOk(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-sable" />
+                            <span>
+                              J&apos;ai lu et j&apos;accepte les <a href="/conditions-generales-vente" target="_blank" className="underline underline-offset-4 hover:text-sable">conditions générales de vente</a> et la <a href="/remboursement" target="_blank" className="underline underline-offset-4 hover:text-sable">politique d&apos;annulation</a>, et je renonce expressément au droit de rétractation pour cette prestation datée, conformément à l&apos;article L221-28 du Code de la consommation.
+                            </span>
+                          </label>
                           {erreur && <p role="alert" className="mt-6 text-sm text-sable">{erreur}</p>}
                           <div className="mt-10 flex items-center gap-8">
                             <button type="button" onClick={() => setStep(0)} className="text-[0.95rem] font-medium text-creme/65 transition-colors hover:text-creme">Retour</button>
