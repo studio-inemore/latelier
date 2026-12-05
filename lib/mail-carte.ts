@@ -1,5 +1,5 @@
 /** Contenu des e-mails de carte cadeau (texte et HTML). Aucune dépendance : testable seul. */
-type Infos = { code: string; montant: number; intitule: string; de: string; pour: string; message: string; site: string };
+type Infos = { code: string; montant: number; intitule: string; de: string; pour: string; message: string; site: string; soinId?: string };
 
 const BRUN = "#7a5540";
 const CREME = "#ebdbce";
@@ -39,7 +39,7 @@ function carteBloc(i: Infos, imgSrc?: string) {
 
 export function mailBeneficiaire(i: Infos, imgSrc?: string) {
   const subject = `Une carte cadeau L'Atelier pour vous, de la part de ${i.de}`;
-  const lien = `${i.site}/#reserver`;
+  const lien = i.soinId ? `${i.site}/?soin=${encodeURIComponent(i.soinId)}&code=${encodeURIComponent(i.code)}#reserver` : `${i.site}/#reserver`;
   const text = [
     `Bonjour ${i.pour},`,
     ``,
@@ -47,7 +47,7 @@ export function mailBeneficiaire(i: Infos, imgSrc?: string) {
     i.message ? `\n« ${i.message} »\n` : ``,
     `Votre code : ${i.code}`,
     ``,
-    `Pour l'utiliser, réservez votre soin en ligne et saisissez ce code à l'étape des coordonnées : ${lien}`,
+    `Pour l'utiliser, cliquez sur le bouton ci-dessous : votre soin et votre code seront pré-remplis.`,
   ].join("\n");
   const corps = `<tr><td style="padding:0 8px 16px;font-size:16px;line-height:1.55;">Bonjour ${esc(i.pour)},<br>${esc(i.de)} vous offre une carte cadeau.</td></tr>
 ${i.message ? `<tr><td style="padding:0 8px 18px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.4;color:${BRUN};">«&nbsp;${esc(i.message)}&nbsp;»</td></tr>` : ""}

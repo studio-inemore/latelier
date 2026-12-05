@@ -14,6 +14,8 @@ export type Carte = {
   emailBeneficiaire: string;
   emailAcheteur: string;
   message: string;
+  /** Prestation associée à la carte (id), si la carte a été achetée pour un soin précis */
+  soinId?: string;
   /** Date d'envoi souhaitée (AAAA-MM-JJ), ou null pour un envoi immédiat */
   envoiLe: string | null;
   envoyee: boolean;

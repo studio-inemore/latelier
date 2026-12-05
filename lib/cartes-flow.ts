@@ -6,7 +6,7 @@ import { findPrestation } from "./booking";
 import type { StripeSession } from "./stripe";
 
 const site = () => process.env.NEXT_PUBLIC_SITE_URL ?? "";
-const infos = (c: Carte) => ({ code: c.code, montant: c.montant, intitule: c.intitule, de: c.de, pour: c.pour, message: c.message, site: site() });
+const infos = (c: Carte) => ({ code: c.code, montant: c.montant, intitule: c.intitule, de: c.de, pour: c.pour, message: c.message, site: site(), soinId: c.soinId });
 
 /** Génère le visuel de la carte et le joint en pièce jointe inline (CID), pour que l'image s'affiche même si le domaine n'est pas encore public. */
 async function imageCarte(carte: Carte) {
@@ -74,6 +74,7 @@ export async function traiterPaiement(session: StripeSession): Promise<{ carte: 
     emailBeneficiaire: m.email_benef ?? "",
     emailAcheteur: session.customer_details?.email ?? session.customer_email ?? "",
     message: m.message ?? "",
+    soinId: m.soin_id,
     envoiLe: m.date ? m.date : null,
     session: session.id,
   });

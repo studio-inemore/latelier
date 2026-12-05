@@ -145,6 +145,13 @@ export default function Reservation() {
     if (id && ALL.some((p) => p.id === id)) choisirSoin(id);
     const l = new URLSearchParams(window.location.search).get("lieu");
     if (l === "domicile") setLieu(l);
+    // Arrivée depuis un e-mail de carte cadeau (/?soin=X&code=Y#reserver) : pré-remplit le code et l'ouvre
+    const codeParam = new URLSearchParams(window.location.search).get("code");
+    if (codeParam) {
+      setForm((f) => ({ ...f, code: codeParam }));
+      setCarteCadeau(true);
+      verifierCarte(codeParam);
+    }
     const onClick = (e: MouseEvent) => {
       const cible = e.target as HTMLElement;
       const a = cible.closest<HTMLAnchorElement>("a[data-soin]");
@@ -211,11 +218,12 @@ export default function Reservation() {
   };
 
   /** Vérifie le code saisi auprès du serveur. Renvoie le solde si la carte est utilisable (ou si le site est en démonstration). */
-  const verifierCarte = async (): Promise<{ ok: boolean; solde?: number }> => {
-    if (!form.code.trim()) return { ok: true };
+  const verifierCarte = async (codeOverride?: string | React.MouseEvent): Promise<{ ok: boolean; solde?: number }> => {
+    const codeSaisi = (typeof codeOverride === "string" ? codeOverride : form.code).trim();
+    if (!codeSaisi) return { ok: true };
     setCarteInfo({ etat: "verif" });
     try {
-      const r = await fetch("/api/carte-cadeau/verifier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: form.code }) });
+      const r = await fetch("/api/carte-cadeau/verifier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: codeSaisi }) });
       if (r.status === 503) {
         setCarteInfo({ etat: "demo" });
         return { ok: true };
