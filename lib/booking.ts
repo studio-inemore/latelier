@@ -30,6 +30,10 @@ export function parisDate(y: number, m: number, d: number, hh: number, mm: numbe
 
 export const isOpenDay = (_y?: number, _m?: number, _d?: number) => true;
 
+/** Retire les accents d'une saisie (adresses, noms) pour éviter les problèmes d'encodage dans les e-mails et fichiers .ics. */
+export const sansAccents = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+
 export type Lieu = "domicile";
 
 /**

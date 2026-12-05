@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { findPrestation, isOpenDay, lieuDuCreneau, parisDate, SLOTS } from "@/lib/booking";
+import { findPrestation, isOpenDay, lieuDuCreneau, parisDate, SLOTS, sansAccents } from "@/lib/booking";
 import { calendarConfigured, createBooking, slotsRange } from "@/lib/calendar";
 import { normaliserCode, obtenirCarte, rembourser, solde as soldeCarte, utiliser } from "@/lib/cartes";
 import { fraisDeplacement } from "@/lib/deplacement";
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   const lieu = "domicile";
   const c = body.client ?? {};
-  const nomComplet = clean(c.nom, 100);
+  const nomComplet = sansAccents(clean(c.nom, 100));
   const [prenom] = nomComplet.split(" ");
   const client = { email: clean(c.email), tel: clean(c.tel, 30), adresse: clean(c.adresse, 200) };
   const seancesCure = body.seancesCure as { date: string; time: string }[] | undefined;
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
       }
     }
 
-    const adresse = client.adresse;
+    const adresse = sansAccents(client.adresse);
     const trajet = await fraisDeplacement(client.adresse);
     const uid = `${randomUUID()}@latelier`;
 

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
-import { findPrestation } from "@/lib/booking";
+import { findPrestation, sansAccents } from "@/lib/booking";
 import { stripeConfigured } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -25,11 +25,11 @@ export async function POST(req: Request) {
   const euros = soin.prix;
   const intitule = `Carte cadeau : ${soin.titre}`;
 
-  const de = clean(b.de, 60);
-  const pour = clean(b.pour, 60);
+  const de = sansAccents(clean(b.de, 60));
+  const pour = sansAccents(clean(b.pour, 60));
   const emailBenef = clean(b.emailBeneficiaire, 120);
   const emailAcheteur = clean(b.emailAcheteur, 120);
-  const message = clean(b.message, 140);
+  const message = sansAccents(clean(b.message, 140));
   const date = clean(b.date, 10);
   const limiteDate = new Date(Date.now() + 365 * 86400_000).toISOString().slice(0, 10);
   if (!de || !pour || !EMAIL.test(emailBenef) || !EMAIL.test(emailAcheteur)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
