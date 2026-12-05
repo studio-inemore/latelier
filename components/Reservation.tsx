@@ -97,6 +97,8 @@ export default function Reservation() {
   const [carteCadeau, setCarteCadeau] = useState(false);
   const [carteInfo, setCarteInfo] = useState<{ etat: "attente" | "verif" | "ok" | "invalide" | "demo" | "erreur"; solde?: number }>({ etat: "attente" });
   const [carteResultat, setCarteResultat] = useState<{ applique: number; solde: number; resteAPayer: number } | null>(null);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [adresseFocus, setAdresseFocus] = useState(false);
   const [frais, setFrais] = useState<Frais>(null);
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
@@ -204,12 +206,39 @@ export default function Reservation() {
   const visibles = toutes ? dates : dates.slice(0, 10);
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  // Suggestions d'adresses (API Adresse, data.gouv.fr) pendant la saisie
+  useEffect(() => {
+    const q = form.adresse.trim();
+    if (q.length < 3) {
+      setSuggestions([]);
+      return;
+    }
+    const t = setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/adresses?q=${encodeURIComponent(q)}`);
+        const j = (await r.json()) as { adresses?: string[] };
+        setSuggestions(j.adresses ?? []);
+      } catch {
+        setSuggestions([]);
+      }
+    }, 300);
+    return () => clearTimeout(t);
+  }, [form.adresse]);
+
+  const choisirSuggestion = (a: string) => {
+    setForm((f) => ({ ...f, adresse: a }));
+    setSuggestions([]);
+    setAdresseFocus(false);
+    calculerFrais(a);
+  };
+
   // Frais de déplacement : calculés au kilomètre une fois l'adresse saisie
-  const calculerFrais = async () => {
-    if (lieu !== "domicile" || form.adresse.trim().length < 6) return;
+  const calculerFrais = async (adresseOverride?: string) => {
+    const adr = (adresseOverride ?? form.adresse).trim();
+    if (lieu !== "domicile" || adr.length < 6) return;
     setFrais("calcul");
     try {
-      const r = await fetch(`/api/deplacement?adresse=${encodeURIComponent(form.adresse)}`);
+      const r = await fetch(`/api/deplacement?adresse=${encodeURIComponent(adr)}`);
       if (!r.ok) throw new Error("frais");
       setFrais((await r.json()) as { km: number; frais: number });
     } catch {
@@ -550,7 +579,22 @@ export default function Reservation() {
                             <label className="block"><span className={label}>Nom et prénom</span><input className={champ} value={form.nom} onChange={set("nom")} autoComplete="name" /></label>
                             <label className="block"><span className={label}>Téléphone</span><input type="tel" className={champ} value={form.tel} onChange={(e) => { const val = e.target.value.replace(/\D/g, ""); set("tel")({ target: { value: val } } as React.ChangeEvent<HTMLInputElement>); }} placeholder="06 12 34 56 78" autoComplete="tel" /></label>
                             <label className="block"><span className={label}>E-mail</span><input type="email" className={champ} value={form.email} onChange={set("email")} autoComplete="email" /></label>
-                            <label className="block"><span className={label}>Adresse du soin</span><input className={champ} value={form.adresse} onChange={set("adresse")} onBlur={calculerFrais} placeholder="Ex: 12 rue de la République, 44340 Bouguenais" autoComplete="street-address" /></label>
+                            <div className="relative">
+                              <label className="block"><span className={label}>Adresse du soin</span>
+                                <input className={champ} value={form.adresse} onChange={set("adresse")} onFocus={() => setAdresseFocus(true)} onBlur={() => setTimeout(() => setAdresseFocus(false), 150)} onBlurCapture={() => calculerFrais()} placeholder="Ex: 12 rue de la République, 44340 Bouguenais" autoComplete="street-address" />
+                              </label>
+                              {adresseFocus && suggestions.length > 0 && (
+                                <ul className="absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-auto border border-creme/25 bg-cacao shadow-lg">
+                                  {suggestions.map((a) => (
+                                    <li key={a}>
+                                      <button type="button" onMouseDown={(e) => { e.preventDefault(); choisirSuggestion(a); }} className="block w-full px-4 py-2.5 text-left text-[0.85rem] font-light text-creme/85 transition hover:bg-creme/10 hover:text-creme">
+                                        {a}
+                                      </button>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
                           </div>
 
                           <p className="mt-5 max-w-[56ch] text-[0.9rem] leading-relaxed text-creme/65" aria-live="polite">
